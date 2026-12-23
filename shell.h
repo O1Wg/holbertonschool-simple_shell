@@ -9,6 +9,8 @@
 
 extern char **environ;
 
+int run_command(char *command, char *name, char *line);
+
 /**
  * struct binary_tree_s - binary tree node
  * @n: integer stored in the node
