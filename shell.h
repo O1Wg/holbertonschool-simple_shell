@@ -1,3 +1,4 @@
+
 #ifndef SHELL_H
 #define SHELL_H
 
@@ -6,10 +7,10 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <string.h>
+#include <errno.h>
 
 extern char **environ;
-
-int run_command(char *command, char *name, char *line);
 
 /**
  * struct binary_tree_s - binary tree node
@@ -28,8 +29,7 @@ struct binary_tree_s
 
 typedef struct binary_tree_s binary_tree_t;
 
-void run_command(char *command, char *name);
+int run_command(char *command, char *name, char *line);
 binary_tree_t *binary_tree_node(binary_tree_t *parent, int value);
-
 
 #endif
