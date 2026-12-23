@@ -1,0 +1,24 @@
+
+.TH HSH 1 "December 2026" "Holberton School"
+.SH NAME
+hsh \- our own little UNIX shell
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+a shell made from scratch in C. give it a command and it runs the program.
+.SH MODES
+.TP
+.B Interactive
+shows a prompt and waits for you to type something.
+.TP
+.B Non-interactive
+reads commands without showing a prompt.
+.SH EXAMPLES
+.nf
+./hsh
+echo "/bin/ls" | ./hsh
+.fi
+.SH LIMITATIONS
+nothing too fancy, just a simple shell with basic features.
+.SH AUTHORS
+Ahmed Alharbi and Moath Shahbaz.
