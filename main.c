@@ -10,15 +10,17 @@ static char **parse_arguments(char *line)
 {
 	char **args, *p;
 	size_t count = 0, i = 0;
+	int in_word = 0;
 
-	p = line;
-	while (*p != '\0')
+	for (p = line; *p != '\0'; p++)
 	{
-		p += strspn(p, " \t\r\n");
-		if (*p == '\0')
-			break;
-		count++;
-		p += strcspn(p, " \t\r\n");
+		if (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n')
+			in_word = 0;
+		else if (!in_word)
+		{
+			count++;
+			in_word = 1;
+		}
 	}
 	args = malloc((count + 1) * sizeof(*args));
 	if (args == NULL)
