@@ -1,4 +1,3 @@
-
 #ifndef SHELL_H
 #define SHELL_H
 
@@ -29,7 +28,7 @@ struct binary_tree_s
 
 typedef struct binary_tree_s binary_tree_t;
 
-int run_command(char *command, char *name, char *line);
+int run_command(char **args, char *name, char *line);
 binary_tree_t *binary_tree_node(binary_tree_t *parent, int value);
 
 #endif

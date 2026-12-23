@@ -2,20 +2,17 @@
 
 /**
  * run_command - gives the shell a command to run
- * @command: path to the program
+ * @args: command and arguments
  * @name: name of our shell
  * @line: input buffer
  *
- * Return: status of the command
+ * Return: command status
  */
-int run_command(char *command, char *name, char *line)
+int run_command(char **args, char *name, char *line)
 {
 	pid_t pid;
 	int status, error;
-	char *args[2];
 
-	args[0] = command;
-	args[1] = NULL;
 	pid = fork();
 	if (pid == -1)
 	{
@@ -24,9 +21,10 @@ int run_command(char *command, char *name, char *line)
 	}
 	if (pid == 0)
 	{
-		execve(command, args, environ);
+		execve(args[0], args, environ);
 		error = errno;
 		perror(name);
+		free(args);
 		free(line);
 		_exit(error == ENOENT || error == ENOTDIR ? 127 : 126);
 	}
