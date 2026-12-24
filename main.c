@@ -46,7 +46,7 @@ int main(int argc, char **argv)
 {
 	char *line = NULL, **args;
 	size_t size = 0;
-	int status = 0;
+	int status = 0, count = 0;
 
 	(void)argc;
 	while (1)
@@ -67,6 +67,7 @@ int main(int argc, char **argv)
 			}
 			break;
 		}
+		count++;
 		args = parse_arguments(line);
 		if (args == NULL)
 		{
@@ -75,7 +76,7 @@ int main(int argc, char **argv)
 			break;
 		}
 		if (args[0] != NULL)
-			status = run_command(args, argv[0], line);
+			status = run_command(args, argv[0], line, count);
 		free(args);
 	}
 	free(line);

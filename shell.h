@@ -6,6 +6,7 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <sys/stat.h>
 #include <string.h>
 #include <errno.h>
 
@@ -28,7 +29,7 @@ struct binary_tree_s
 
 typedef struct binary_tree_s binary_tree_t;
 
-int run_command(char **args, char *name, char *line);
+int run_command(char **args, char *name, char *line, int count);
 char *find_command(char *cmd);
 binary_tree_t *binary_tree_node(binary_tree_t *parent, int value);
 
