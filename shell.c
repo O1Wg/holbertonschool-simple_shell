@@ -1,6 +1,26 @@
 #include "shell.h"
 
 /**
+ * run_child - replaces the child process with the command
+ * @path: full path of the command
+ * @args: command and arguments
+ * @name: name of our shell
+ * @line: input buffer
+ */
+static void run_child(char *path, char **args, char *name, char *line)
+{
+	int error;
+
+	execve(path, args, environ);
+	error = errno;
+	perror(name);
+	free(path);
+	free(args);
+	free(line);
+	_exit(error == ENOENT ? 127 : 126);
+}
+
+/**
  * run_command - gives the shell a command to run
  * @args: command and arguments
  * @name: name of our shell
