@@ -36,6 +36,28 @@ static char **parse_arguments(char *line)
 }
 
 /**
+ * read_line - shows the prompt and reads one line
+ * @line: address of the input buffer
+ * @size: address of the buffer size
+ * @name: name of our shell
+ *
+ * Return: 1 on success, 0 at end of input, -1 on error
+ */
+static int read_line(char **line, size_t *size, char *name)
+{
+	if (isatty(STDIN_FILENO) &&
+	    write(STDOUT_FILENO, "#cisfun$ ", 9) != 9)
+		return (-1);
+	errno = 0;
+	if (getline(line, size, stdin) != -1)
+		return (1);
+	if (errno == 0)
+		return (0);
+	perror(name);
+	return (-1);
+}
+
+/**
  * main - keeps our shell running
  * @argc: argument count
  * @argv: argument list
@@ -46,25 +68,16 @@ int main(int argc, char **argv)
 {
 	char *line = NULL, **args;
 	size_t size = 0;
-	int status = 0, count = 0;
+	int status = 0, count = 0, got;
 
 	(void)argc;
 	while (1)
 	{
-		if (isatty(STDIN_FILENO) &&
-		    write(STDOUT_FILENO, "#cisfun$ ", 9) != 9)
+		got = read_line(&line, &size, argv[0]);
+		if (got <= 0)
 		{
-			status = 1;
-			break;
-		}
-		errno = 0;
-		if (getline(&line, &size, stdin) == -1)
-		{
-			if (errno != 0)
-			{
-				perror(argv[0]);
+			if (got == -1)
 				status = 1;
-			}
 			break;
 		}
 		count++;
@@ -73,6 +86,11 @@ int main(int argc, char **argv)
 		{
 			perror(argv[0]);
 			status = 1;
+			break;
+		}
+		if (args[0] != NULL && strcmp(args[0], "exit") == 0)
+		{
+			free(args);
 			break;
 		}
 		if (args[0] != NULL)
