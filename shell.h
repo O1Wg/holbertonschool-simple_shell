@@ -32,5 +32,6 @@ typedef struct binary_tree_s binary_tree_t;
 int run_command(char **args, char *name, char *line, int count);
 char *find_command(char *cmd);
 binary_tree_t *binary_tree_node(binary_tree_t *parent, int value);
+int print_env(void);
 
 #endif

@@ -93,9 +93,10 @@ int main(int argc, char **argv)
 			free(args);
 			break;
 		}
-		if (args[0] != NULL)
+		if (args[0] != NULL && strcmp(args[0], "env") == 0)
+			status = print_env();
+		else if (args[0] != NULL)
 			status = run_command(args, argv[0], line, count);
-		free(args);
 	}
 	free(line);
 	return (status);
