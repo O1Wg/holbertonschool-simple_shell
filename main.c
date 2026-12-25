@@ -97,6 +97,7 @@ int main(int argc, char **argv)
 			status = print_env();
 		else if (args[0] != NULL)
 			status = run_command(args, argv[0], line, count);
+		 free(args);
 	}
 	free(line);
 	return (status);
